@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>HR System — Imo Chicken &amp; Agro (Pvt) Ltd</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/hr.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/>
+      </svg>
+    </button>
+    <img src="images/logo.png" alt="Company logo" class="company-logo2">
+    <div class="brand">
+      <span class="brand-name">Human Resources Department</span>
+      <span class="brand-subtitle">Imo Chicken &amp; Agro (Pvt) Ltd</span>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <span class="dot dot-live"></span> Apps Script API
+      <div class="foot-status" id="apiStatus">checking…</div>
+      <div class="foot-user" id="footUser"></div>
+      <div class="foot-buttons">
+        <button class="logout-btn" id="logoutBtn" type="button">Log out</button>
+        <button class="settings-btn" id="settingsBtn" type="button" title="User Settings" hidden>⚙</button>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu">☰</button>
+    <span class="topbar-title" id="viewTitle">KPI Analysis</span>
+  </header>
+
+  <main class="content" id="content"></main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal hr-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <form class="modal-body" id="modalForm" novalidate></form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reportBackdrop">
+  <div class="modal report-modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <div class="modal-head">
+      <h3 id="reportTitle"></h3>
+      <button class="modal-close" id="reportClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="reportBody"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/api.js"></script>
+<script src="js/store.js"></script>
+<script src="js/kpi.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/records.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/uploads.js"></script>
+<script src="js/report.js"></script>
+<script src="js/kpi-request.js"></script>
+<script src="js/form-links.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Login page picture: an HR officer, a new employee, the team list and a KPI chart. Drawn for this system. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500">
+  <defs>
+    <linearGradient id="blob" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3efff"/><stop offset="1" stop-color="#a9ccfb"/>
+    </linearGradient>
+    <linearGradient id="blazer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#00245e"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbbf6b"/><stop offset="1" stop-color="#ee9340"/>
+    </linearGradient>
+  </defs>
+
+  <!-- soft shape behind everything -->
+  <path fill="url(#blob)" d="M118 92C190 28 300 66 392 46C500 22 626 26 690 108C752 188 712 262 728 342C744 430 668 470 566 468L150 470C64 470 22 420 34 340C46 262 24 176 118 92Z"/>
+  <ellipse cx="385" cy="474" rx="340" ry="12" fill="#00143a" opacity=".25"/>
+
+  <!-- team list -->
+  <g>
+    <rect x="58" y="82" width="190" height="172" rx="14" fill="#ffffff"/>
+    <rect x="76" y="98" width="86" height="10" rx="5" fill="#00245e"/>
+    <circle cx="94" cy="139" r="17" fill="#dbeafe"/><circle cx="94" cy="134" r="6" fill="#3b82f6"/><path d="M83 150a11 9 0 0 1 22 0z" fill="#3b82f6"/>
+    <rect x="120" y="129" width="72" height="8" rx="4" fill="#94a3b8"/><rect x="120" y="143" width="50" height="7" rx="3.5" fill="#cbd5e1"/>
+    <circle cx="223" cy="139" r="10" fill="#22c55e"/><path d="M218 139l4 4l7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="94" cy="181" r="17" fill="#ffedd5"/><circle cx="94" cy="176" r="6" fill="#ee9340"/><path d="M83 192a11 9 0 0 1 22 0z" fill="#ee9340"/>
+    <rect x="120" y="171" width="62" height="8" rx="4" fill="#94a3b8"/><rect x="120" y="185" width="44" height="7" rx="3.5" fill="#cbd5e1"/>
+    <circle cx="223" cy="181" r="10" fill="#22c55e"/><path d="M218 181l4 4l7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="94" cy="223" r="17" fill="#dcfce7"/><circle cx="94" cy="218" r="6" fill="#16a34a"/><path d="M83 234a11 9 0 0 1 22 0z" fill="#16a34a"/>
+    <rect x="120" y="213" width="76" height="8" rx="4" fill="#94a3b8"/><rect x="120" y="227" width="54" height="7" rx="3.5" fill="#cbd5e1"/>
+    <circle cx="223" cy="223" r="10" fill="#e2e8f0"/><circle cx="223" cy="223" r="3.5" fill="#94a3b8"/>
+  </g>
+
+  <!-- KPI chart -->
+  <g>
+    <rect x="490" y="66" width="200" height="142" rx="14" fill="#ffffff"/>
+    <rect x="508" y="82" width="70" height="10" rx="5" fill="#00245e"/>
+    <path d="M508 190h164" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="516" y="152" width="22" height="37" rx="4" fill="#93c5fd"/>
+    <rect x="550" y="136" width="22" height="53" rx="4" fill="#60a5fa"/>
+    <rect x="584" y="146" width="22" height="43" rx="4" fill="#3b82f6"/>
+    <rect x="618" y="118" width="22" height="71" rx="4" fill="#1d4ed8"/>
+    <path d="M520 134L561 116L595 124L652 94" fill="none" stroke="#ee9340" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="652" cy="94" r="6" fill="#ee9340"/>
+  </g>
+
+  <!-- calendar -->
+  <g>
+    <rect x="286" y="56" width="92" height="80" rx="11" fill="#ffffff"/>
+    <path d="M286 67a11 11 0 0 1 11-11h70a11 11 0 0 1 11 11v12h-92z" fill="#3b82f6"/>
+    <rect x="304" y="49" width="6" height="16" rx="3" fill="#00245e"/><rect x="354" y="49" width="6" height="16" rx="3" fill="#00245e"/>
+    <g fill="#cbd5e1">
+      <rect x="298" y="90" width="12" height="10" rx="2"/><rect x="316" y="90" width="12" height="10" rx="2"/><rect x="334" y="90" width="12" height="10" rx="2"/><rect x="352" y="90" width="12" height="10" rx="2"/>
+      <rect x="298" y="108" width="12" height="10" rx="2"/><rect x="316" y="108" width="12" height="10" rx="2"/><rect x="352" y="108" width="12" height="10" rx="2"/>
+    </g>
+    <rect x="334" y="108" width="12" height="10" rx="2" fill="#ee9340"/>
+  </g>
+
+  <!-- HR officer behind the desk -->
+  <g>
+    <circle cx="352" cy="166" r="17" fill="#2b2233"/>
+    <path d="M298 372C298 300 308 262 342 252L400 252C434 262 446 300 446 372Z" fill="url(#blazer)"/>
+    <path d="M352 252L372 300L392 252Z" fill="#ffffff"/>
+    <path d="M360 232h24v24a12 10 0 0 1-24 0z" fill="#e3a47e"/>
+    <ellipse cx="372" cy="208" rx="33" ry="38" fill="#f3bf9b"/>
+    <circle cx="340" cy="212" r="7" fill="#f3bf9b"/>
+    <path d="M336 214C326 170 356 156 380 162C404 166 414 186 408 208C398 204 388 194 384 184C374 196 354 200 344 198C342 206 340 212 336 214Z" fill="#2b2233"/>
+    <circle cx="362" cy="212" r="3" fill="#2b2233"/><circle cx="388" cy="212" r="3" fill="#2b2233"/>
+    <path d="M366 228q9 7 18 0" fill="none" stroke="#a4543a" stroke-width="3" stroke-linecap="round"/>
+    <!-- ID card on a lanyard -->
+    <path d="M354 256L372 312L390 256" fill="none" stroke="#ee9340" stroke-width="3"/>
+    <rect x="362" y="308" width="20" height="26" rx="3" fill="#ffffff"/><rect x="366" y="325" width="12" height="3" rx="1.5" fill="#94a3b8"/><circle cx="372" cy="317" r="4" fill="#3b82f6"/>
+    <!-- arm reaching to the laptop -->
+    <path d="M312 290C292 318 284 346 290 364L330 370C330 350 336 330 344 316Z" fill="#1e40af"/>
+  </g>
+
+  <!-- new employee, standing, holding a file -->
+  <g>
+    <rect x="596" y="356" width="24" height="108" rx="8" fill="#1f2a44"/>
+    <rect x="630" y="356" width="24" height="108" rx="8" fill="#26324f"/>
+    <path d="M590 462h30a4 4 0 0 1 4 4v6h-38v-2a8 8 0 0 1 4-8z" fill="#0f172a"/>
+    <path d="M630 462h30a8 8 0 0 1 8 8v2h-38z" fill="#0f172a"/>
+    <path d="M584 370C584 294 592 264 612 256L642 256C664 264 672 296 668 370Z" fill="url(#shirt)"/>
+    <path d="M617 236h22v22a11 9 0 0 1-22 0z" fill="#c9875c"/>
+    <ellipse cx="627" cy="212" rx="28" ry="33" fill="#dd9f73"/>
+    <circle cx="655" cy="216" r="6" fill="#dd9f73"/>
+    <path d="M598 212C592 180 610 166 632 169C656 170 668 190 658 214C652 208 648 198 648 190C632 196 610 196 602 190C600 198 600 206 598 212Z" fill="#1f1a17"/>
+    <circle cx="617" cy="215" r="2.8" fill="#1f1a17"/><circle cx="638" cy="215" r="2.8" fill="#1f1a17"/>
+    <path d="M619 229q8 6 16 0" fill="none" stroke="#8a4330" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- arm and file -->
+    <path d="M656 276C676 300 672 332 650 344L608 346L606 326L642 318C648 310 646 298 640 292Z" fill="#e8872f"/>
+    <rect x="568" y="290" width="48" height="66" rx="5" fill="#ffffff" transform="rotate(-8 592 323)"/>
+    <g transform="rotate(-8 592 323)"><circle cx="592" cy="306" r="7" fill="#3b82f6"/><rect x="578" y="320" width="28" height="4" rx="2" fill="#94a3b8"/><rect x="578" y="330" width="28" height="4" rx="2" fill="#cbd5e1"/><rect x="578" y="340" width="18" height="4" rx="2" fill="#cbd5e1"/></g>
+    <circle cx="607" cy="336" r="10" fill="#dd9f73"/>
+  </g>
+
+  <!-- desk -->
+  <rect x="104" y="384" width="436" height="86" fill="#ffd9bd"/>
+  <rect x="104" y="384" width="436" height="12" fill="#e9b695"/>
+  <rect x="86" y="368" width="472" height="18" rx="9" fill="#b97750"/>
+  <rect x="134" y="414" width="160" height="7" rx="3.5" fill="#f2bf9b"/>
+  <rect x="134" y="432" width="110" height="7" rx="3.5" fill="#f2bf9b"/>
+
+  <!-- laptop, seen from behind -->
+  <path d="M230 278h118a8 8 0 0 1 8 8l-6 80H236l-14-80a7 7 0 0 1 8-8z" fill="#cbd5e1"/>
+  <path d="M234 284h110a5 5 0 0 1 5 5l-5 73H241l-12-73a4 4 0 0 1 5-5z" fill="#e8eef7"/>
+  <circle cx="290" cy="322" r="11" fill="#3b82f6"/>
+  <rect x="222" y="362" width="142" height="8" rx="4" fill="#94a3b8"/>
+
+  <!-- plant -->
+  <path d="M142 340C118 326 112 300 124 290C142 298 150 316 148 340Z" fill="#16a34a"/>
+  <path d="M148 340C146 306 156 282 172 278C184 296 174 324 152 342Z" fill="#22c55e"/>
+  <path d="M150 342C166 318 190 312 198 320C194 338 176 348 152 346Z" fill="#15803d"/>
+  <path d="M128 340h44l-6 28h-32z" fill="#ee9340"/>
+
+  <!-- files and mug -->
+  <rect x="452" y="354" width="66" height="14" rx="3" fill="#3b82f6"/>
+  <rect x="458" y="342" width="56" height="12" rx="3" fill="#ffffff"/>
+  <rect x="454" y="330" width="62" height="12" rx="3" fill="#00245e"/>
+  <path d="M410 340h26v22a6 6 0 0 1-6 6h-14a6 6 0 0 1-6-6z" fill="#ffffff"/>
+  <path d="M436 346h4a7 7 0 0 1 0 14h-4" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <path d="M418 332q-5-7 0-13M429 332q-5-7 0-13" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

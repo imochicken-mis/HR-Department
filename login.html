@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>HR System — Log in</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+  <div class="road-bg"></div>
+  <div class="login-hero">
+    <h2>Manage your company's people and HR performance securely from one central platform.</h2>
+    <img src="images/hr-illustration.svg" alt="" class="login-art">
+  </div>
+
+  <div class="login-card">
+    <img src="images/logo.png" alt="Company logo" class="company-logo2">
+    <div class="login-brand"><span class="brand-name">Imo Chicken &amp; Agro (Pvt) Ltd</span></div>
+    <h1 id="panelTitle">Login</h1>
+    <p class="sub">Human Resources Department</p>
+
+    <form id="loginForm" class="pw-panel">
+      <label class="field"><span>Username</span>
+        <input name="username" autocomplete="username" maxlength="50" required></label>
+      <label class="field"><span>Password</span>
+        <input name="password" type="password" autocomplete="current-password" maxlength="100" required></label>
+      <p class="pw-msg" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Log in</button>
+      <div class="login-links">
+        <a href="#" data-panel="changeForm">Change password</a>
+        <a href="#" data-panel="forgotForm">Forgot password?</a>
+      </div>
+    </form>
+
+    <form id="changeForm" class="pw-panel" hidden>
+      <label class="field"><span>Username</span>
+        <input name="username" autocomplete="username" maxlength="50" required></label>
+      <label class="field"><span>Current password</span>
+        <input name="oldPassword" type="password" autocomplete="current-password" maxlength="100" required></label>
+      <label class="field"><span>New password</span>
+        <input name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="100" required></label>
+      <label class="field"><span>New password again</span>
+        <input name="again" type="password" autocomplete="new-password" minlength="8" maxlength="100" required></label>
+      <p class="pw-hint">At least 8 characters, with letters and numbers.</p>
+      <p class="pw-msg" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Change password</button>
+      <div class="login-links"><a href="#" data-panel="loginForm">Back to login</a></div>
+    </form>
+
+    <form id="forgotForm" class="pw-panel" hidden>
+      <label class="field"><span>Username</span>
+        <input name="username" autocomplete="username" maxlength="50" required></label>
+      <p class="pw-msg" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Email me a code</button>
+      <div class="login-links">
+        <a href="#" data-panel="loginForm">Back to login</a>
+        <a href="#" data-panel="resetForm">I have a code</a>
+      </div>
+    </form>
+
+    <form id="resetForm" class="pw-panel" hidden>
+      <label class="field"><span>Username</span>
+        <input name="username" autocomplete="username" maxlength="50" required></label>
+      <label class="field"><span>6-digit code from the email</span>
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+      <label class="field"><span>New password</span>
+        <input name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="100" required></label>
+      <label class="field"><span>New password again</span>
+        <input name="again" type="password" autocomplete="new-password" minlength="8" maxlength="100" required></label>
+      <p class="pw-msg" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Set new password</button>
+      <div class="login-links"><a href="#" data-panel="loginForm">Back to login</a></div>
+    </form>
+
+    <p class="login-foot">© 2026 MIS Dep. All rights reserved.</p>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
