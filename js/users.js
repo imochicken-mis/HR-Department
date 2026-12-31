@@ -117,7 +117,7 @@ const Users = {
     form.innerHTML = this.fields.filter((f) => f.type !== "tabs").map((f) =>
       `<label class="field"><span>${esc(f.key)}${f.required ? " *" : ""}</span>${this.input(f, values[f.key] || "")}</label>`).join("") +
       `<label class="field"><span>${user ? "New password (blank = keep)" : "Temporary password *"}</span>
-        <input type="password" name="Password" autocomplete="new-password" minlength="8" maxlength="100" ${user ? "" : "required"}></label>
+        <input type="password" name="Password" autocomplete="new-password" minlength="6" maxlength="100" ${user ? "" : "required"}></label>
       <div class="wide" id="permBox"></div>
       <p class="form-error wide" role="alert"></p>
       <div class="form-actions wide"><button type="submit" class="btn btn-primary">💾 Save</button></div>`;
