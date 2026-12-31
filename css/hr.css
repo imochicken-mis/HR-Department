@@ -342,3 +342,92 @@ button.kpi-ms-display{ width:100%; gap:12px; }
 .form-link-open{ text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
 .form-pin{ display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
 .form-pin input{ flex:0 1 240px; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font-size:14px; background:var(--card); color:var(--text); }
+
+/* ---- Settings: user cards and the access window ---- */
+.user-tiles{ padding:4px 0; }
+.user-tile.user-off{ opacity:.65; }
+.hr-modal.user-modal{ max-width:860px; }
+.user-modal .modal-body > *{ min-width:0; }   /* else the table widens the window on a phone */
+.perm-scroll{ overflow-x:auto; }
+.user-modal .perm-table{ margin-top:4px; }
+.user-modal .perm-table th{ position:static; }
+.user-modal .perm-table .perm-cb{ width:96px; }
+.user-modal .perm-table .perm-no{ width:44px; }
+.perm-table .perm-none{ color:var(--muted); }
+.perm-table input:disabled{ cursor:default; }
+@media (max-width:640px){
+  .user-modal .perm-table{ font-size:11px; min-width:0; width:100%; }
+  .user-modal .perm-table th, .user-modal .perm-table td{ padding:6px 3px !important; white-space:normal !important; }
+  .user-modal .perm-table .perm-cb{ width:auto; }
+  .user-modal .perm-table .perm-no{ display:none; }
+  .user-modal .perm-table thead th:first-child{ display:none; }
+}
+
+/* ---------- Dark mode: the HR screens (style.css already has the Transport System's rules) ----------
+   --navy turns almost black in dark mode, so text that used it is given --text here */
+.theme-btn:hover{ transform:none; }   /* only the gear turns */
+[data-theme="dark"]{ color-scheme:dark; }
+[data-theme="dark"] .dash-date{ color:#cbd5e1; }
+[data-theme="dark"] .field textarea{ background:var(--navy-2); color:var(--text); border-color:var(--line); }
+[data-theme="dark"] :is(.form-error, .upload-preview li.error, .upload-drop.wrong .upload-name){ color:#f87171; }
+[data-theme="dark"] .upload-preview li.note{ color:#fbbf24; }
+
+[data-theme="dark"] .kpi-card-pro.kpi-neutral{ background:linear-gradient(145deg, #1e293b 0%, #0f172a 100%); border-color:var(--line); }
+[data-theme="dark"] :is(.kpi-label-number, .kpi-frequency){ color:var(--muted); }
+[data-theme="dark"] .kpi-badge-standard{ background:#312e81; color:#c7d2fe; }
+[data-theme="dark"] .kpi-badge-standard span{ color:#93c5fd; }
+[data-theme="dark"] :is(.kpi-status-badge, .kpi-new-status){ background:#334155; color:#cbd5e1; border-color:#475569; }
+[data-theme="dark"] :is(.kpi-status-badge, .kpi-new-status).achieved{ background:rgba(34,197,94,.18); color:#4ade80; border-color:#15803d; }
+[data-theme="dark"] :is(.kpi-status-badge, .kpi-new-status).not-achieved{ background:rgba(239,68,68,.18); color:#f87171; border-color:#b91c1c; }
+[data-theme="dark"] .kpi-pill{ color:#cbd5e1; }
+[data-theme="dark"] .kpi-pill.achieved{ color:#4ade80; }
+[data-theme="dark"] .kpi-pill.not-achieved{ color:#f87171; }
+[data-theme="dark"] .kpi-fx-btn{ background:var(--card); color:var(--text); }
+[data-theme="dark"] #kpiFx{ background:var(--card); }
+[data-theme="dark"] .kpi-fx-close{ background:var(--line); }
+[data-theme="dark"] .kpi-fx-formula{ background:#172554; }
+
+[data-theme="dark"] .kpi-new-header{ background:var(--card); }
+[data-theme="dark"] :is(.kpi-new-title, .kpi-new-formula-box, .kpi-new-filters select){ color:var(--text); }
+[data-theme="dark"] :is(.kpi-new-filters select, .kpi-new-stat-box, .kpi-new-formula-box){ background:var(--bg); }
+[data-theme="dark"] .kpi-new-stat-box .value.achieved{ color:#4ade80; }
+[data-theme="dark"] .kpi-new-stat-box .value.not-achieved{ color:#f87171; }
+[data-theme="dark"] .kpi-new-progress-wrap{ background:#334155; border-color:#475569; }
+[data-theme="dark"] .kpi-new-progress-target{ background:#f8fafc; }
+[data-theme="dark"] .kpi-new-progress-target::after{ border-top-color:#f8fafc; }
+[data-theme="dark"] .kpi-month-card{ --tone:#34d399; background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.3); border-left-color:var(--tone); }
+[data-theme="dark"] .kpi-month-card.bad{ --tone:#f87171; background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.3); border-left-color:var(--tone); }
+[data-theme="dark"] .kpi-month-icon{ color:#0f172a; }
+[data-theme="dark"] .kpi-month-bar{ background:rgba(255,255,255,.1); }
+
+[data-theme="dark"] .hr-chart .grid{ stroke:#334155; }
+[data-theme="dark"] .hr-chart .axis{ fill:#94a3b8; }
+[data-theme="dark"] .hr-chart .line{ stroke:#60a5fa; }
+[data-theme="dark"] .hr-chart .dot-mark{ fill:#60a5fa; stroke:var(--card); }
+[data-theme="dark"] .hr-chart .standard{ stroke:#f59e0b; }
+[data-theme="dark"] .hr-chart .standard-label{ fill:#fbbf24; }
+[data-theme="dark"] .hr-chart .value-label{ fill:#f1f5f9; }
+[data-theme="dark"] .chart-tip{ background:#f1f5f9; color:#0f172a; }
+
+[data-theme="dark"] .is-loading :is(.kpi-value-pro, .kpi-badge-standard, .kpi-status-badge, .kpi-donut-value, .kpi-donut-label, .kpi-numbers, strong, tbody td, .hr-chart, .kpi-new-status, .kpi-new-progress-wrap)::after{
+  background:linear-gradient(90deg, #26344d 25%, #33435f 50%, #26344d 75%); background-size:200% 100%;
+}
+[data-theme="dark"] .is-loading :is(.kpi-month-bar, .kpi-month-sub)::after{ background:#33435f; }
+
+[data-theme="dark"] #recTable tbody tr.total-row td{ background:#1e3a8a; border-top-color:#60a5fa; }
+[data-theme="dark"] #recTable td.row-actions{ background:var(--card); }
+[data-theme="dark"] #recTable tbody tr:nth-child(even) td.row-actions{ background:#263248; }
+[data-theme="dark"] .rep-preview, [data-theme="dark"] .rep-preview td{ border-color:var(--line); }
+[data-theme="dark"] .rep-preview tr.total-row td{ background:#1e3a8a; }
+[data-theme="dark"] .rep-bar p span{ color:var(--muted); }
+
+[data-theme="dark"] .upload-drop{ background:var(--bg); border-color:#475569; }
+[data-theme="dark"] .upload-drop:is(:hover, :focus-within){ background:#172554; border-color:#60a5fa; }
+[data-theme="dark"] .upload-drop.ready{ background:rgba(34,197,94,.12); border-color:#16a34a; }
+[data-theme="dark"] .upload-drop.wrong{ background:rgba(239,68,68,.12); border-color:#dc2626; }
+
+[data-theme="dark"] .user-tile{ background:var(--card); color:var(--text); border-color:var(--line); border-top-color:var(--cc); }
+[data-theme="dark"] :is(.user-tile-no, .user-tile-ic){ background:color-mix(in srgb, var(--cc) 22%, #1e293b); }
+[data-theme="dark"] :is(.user-tile-label, .user-tile-share b){ color:#cbd5e1; }
+[data-theme="dark"] :is(.user-tile-value small, .user-tile-meta){ color:var(--muted); }
+[data-theme="dark"] .user-tile-bar{ background:#334155; }

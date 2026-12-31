@@ -19,12 +19,30 @@ const App = {
     return Object.keys(this.icons).filter((name) => this.meta.sheets[name]);
   },
 
-  // "Uploads" menu: one page for both Payroll figures, only for those who may add records
-  // (a Department Head is read only)
+  // a tab the Admin ticks in ⚙ Settings; the server checks the same ticks
+  canSee(tab) {
+    const access = this.meta.user.access;
+    if (access) return Boolean(access[tab] && access[tab].view);
+    return !(tab === "Uploads" && this.meta.user.role === "Department Head");   // a server without ticks
+  },
+
+  // "Uploads" menu: one page for both Payroll figures
   uploadPage: "Absenteeism & Turnover",
   uploadNames() {
-    if (this.meta.user.role === "Department Head") return [];
-    return this.meta.sheets.Absenteeism || this.meta.sheets.Turnover ? [this.uploadPage] : [];
+    return this.canSee("Uploads") ? [this.uploadPage] : [];
+  },
+
+  allowedView(view) {
+    if (view === "Dashboard") return this.canSee("KPI Analysis");
+    if (view === "Users" || view === "FormLinks") return Boolean(this.meta.sheets.Users);
+    if (this.uploadOf(view)) return this.uploadNames().length > 0;
+    return Boolean(this.meta.sheets[view]);
+  },
+
+  // the first thing this user may open
+  homeView() {
+    return ["Dashboard", ...this.reportNames(), ...this.uploadNames().map((name) => "upload:" + name)]
+      .find((view) => this.allowedView(view)) || "";
   },
 
   // the upload page is not a sheet, so it is not in "icons" (those are the reports)
@@ -42,7 +60,8 @@ const App = {
     } catch (e) { /* nothing saved yet */ }
     const sheets = {};
     Object.keys(this.icons)
-      .filter((name) => user.role !== "Department Head" || !["Grievance Handling", "Working Hours"].includes(name))
+      .filter((name) => user.access ? Boolean(user.access[name] && user.access[name].view)
+        : user.role !== "Department Head" || !["Grievance Handling", "Working Hours"].includes(name))
       .forEach((name) => { sheets[name] = {}; });
     if (user.role === "Admin") sheets.Users = {};
     return { user, departments: [], sheets };
@@ -64,7 +83,7 @@ const App = {
 
   // a report opened before the server has said what is in it
   waitingFor(view) {
-    return view !== "Dashboard" && view !== "FormLinks" && !this.uploadOf(view) && !this.described(view);
+    return view !== "" && view !== "Dashboard" && view !== "FormLinks" && !this.uploadOf(view) && !this.described(view);
   },
 
   buildMenu() {
@@ -73,7 +92,7 @@ const App = {
     const section = (title, names, prefix) => names.length
       ? `<div class="nav-section-label">${title}</div>` + names.map((name) => item(prefix + name, this.iconOf(name), name)).join("")
       : "";
-    byId("nav").innerHTML = item("Dashboard", "📊", "KPI Analysis") +
+    byId("nav").innerHTML = (this.canSee("KPI Analysis") ? item("Dashboard", "📊", "KPI Analysis") : "") +
       section("Reports", this.reportNames(), "") +
       section("Uploads", this.uploadNames(), "upload:");
     byId("settingsBtn").hidden = !this.meta.sheets.Users;
@@ -92,8 +111,12 @@ const App = {
     this.closeMenu();
     const content = byId("content");
     content.scrollTop = 0;
-    if (view === "Dashboard") Dashboard.open(content);
+    if (view === "") {
+      byId("viewTitle").textContent = "Human Resources";
+      content.innerHTML = `<div class="panel empty-state">No tabs are open for your account. Please ask an Admin.</div>`;
+    } else if (view === "Dashboard") Dashboard.open(content);
     else if (view === "FormLinks") FormLinks.open(content);
+    else if (view === "Users" && this.described(view)) Users.open(content);
     else if (upload) Uploads.open(content, `${this.iconOf(upload)} ${title}`);
     else if (this.described(view)) Records.open(content, view);
     // clicked before the server's first answer: opened again when it comes
@@ -135,7 +158,7 @@ const App = {
     // figures are then fetched side by side, not one after the other
     this.meta = this.quickMeta(Session.get());
     this.buildMenu();
-    this.open("Dashboard");
+    this.open(this.homeView());
 
     let meta;
     try {
@@ -154,7 +177,9 @@ const App = {
     this.buildMenu();
     const greet = document.querySelector(".dash-greet");   // the name may have changed since the log in
     if (greet) greet.textContent = Dashboard.greeting();
-    if (waiting) this.open(this.described(this.current) ? this.current : "Dashboard");
+    // the ticks may have changed since the log in
+    if (!this.allowedView(this.current)) this.open(this.homeView());
+    else if (waiting) this.open(this.current);
     this.preload();
   },
 

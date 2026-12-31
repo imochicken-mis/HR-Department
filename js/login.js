@@ -47,7 +47,7 @@
 
   onSubmit("loginForm", async (values) => {
     const r = await Api.call("login", { data: values });
-    Session.set({ token: r.token, username: r.username, name: r.name, role: r.role, department: r.department });
+    Session.set({ token: r.token, username: r.username, name: r.name, role: r.role, department: r.department, access: r.access });
     location.replace("index.html");
   });
 

@@ -1,5 +1,5 @@
 // ===================================================================
-// One screen for every record type: the 4 reports and User Settings
+// One screen for every report (User Settings is users.js)
 // Columns and form fields come from the server ("meta"), with what
 // the logged-in user may do (add / edit / delete)
 // ===================================================================
@@ -65,7 +65,7 @@ const Records = {
       "Remarks",
     ],
     "Grievance Handling": [
-      "Ref No",
+      ["ID", (r) => r["Ref No"]],   // GR-2026-0001, given by the server
       "Name",
       "Department",
       "Types of Grievances",
@@ -83,7 +83,7 @@ const Records = {
       "Remark",
     ],
     "Workplace Accident Leave": [
-      ["No", (r, i) => i + 1],
+      ["ID", (r) => r.ID],
       "Name",
       "Age",
       ["Section", (r) => r.Department],
@@ -99,7 +99,7 @@ const Records = {
       }, "Leave"]),
     ],
     "Time to Hire": [
-      ["S/No", (r, i) => i + 1],
+      ["ID", (r) => r.ID],
       "Vacancy",
       ["Vacant Department", (r) => r.Department],
       "Priority",
@@ -136,20 +136,18 @@ const Records = {
     this.sheet = sheet;
     this.rows = [];
     this.filter = this.filters[sheet] || (this.filters[sheet] = { search: "", year: "", month: "", department: "" });
-    const isUsers = sheet === "Users";
     const unit = sheet === "Workplace Accident Leave" ? "section" : "department";
     const monthly = this.isMonthly();
 
     container.innerHTML = `
       <div class="view-head">
-        <h1>${esc(isUsers ? "User Settings" : sheet)}</h1>
-        <p class="sub">${isUsers ? "Who can log in, and what each person may do." : "Human Resources report"}</p>
+        <h1>${esc(sheet)}</h1>
+        <p class="sub">Human Resources report</p>
       </div>
-      ${isUsers ? FormLinks.tabs("Users") : ""}
       <div class="toolbar">
         <div class="filters">
           <input type="search" id="recSearch" placeholder="Search…" aria-label="Search">
-          ${isUsers ? "" : monthly ? `
+          ${monthly ? `
           <select id="recYear" class="kpi-filter-select" aria-label="Year"></select>
           <select id="recMonth" class="kpi-filter-select" aria-label="Month">
             ${MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("")}</select>` : `
@@ -159,20 +157,19 @@ const Records = {
         </div>
         <div class="tool-actions">
           ${this.info.can.add && !monthly ? `<button type="button" class="btn btn-primary" id="recAdd">+ Add</button>` : ""}
-          ${isUsers ? "" : `<button type="button" class="btn btn-amber" id="recReport">📥 Report</button>`}
+          <button type="button" class="btn btn-amber" id="recReport">📥 Report</button>
         </div>
       </div>
       <div class="panel"><div class="table-scroll" id="recTable">${skeletonRows(6)}</div></div>
       <p class="hint" id="recCount"></p>`;
 
-    if (isUsers) FormLinks.bindTabs(container);
     byId("recSearch").value = this.filter.search;
     byId("recSearch").addEventListener("input", (e) => { this.filter.search = e.target.value; this.draw(); });
     if (monthly) {
       const changed = () => { this.filter.year = byId("recYear").value; this.filter.month = byId("recMonth").value; this.draw(); };
       byId("recYear").addEventListener("change", changed);
       byId("recMonth").addEventListener("change", changed);
-    } else if (!isUsers) {
+    } else {
       if (byId("recDept")) byId("recDept").value = this.filter.department;
       byId("recYear").addEventListener("change", (e) => { this.filter.year = e.target.value; this.draw(); });
       if (byId("recDept")) byId("recDept").addEventListener("change", (e) => { this.filter.department = e.target.value; this.draw(); });
@@ -219,7 +216,7 @@ const Records = {
   // after add / edit / delete: the list and the KPI numbers are old now
   changed(sheet) {
     Store.invalidate("list:" + sheet, "dashboard");
-    if (sheet !== "Users") Store.load("dashboard", "dashboard").catch(() => {});
+    if (App.canSee("KPI Analysis")) Store.load("dashboard", "dashboard").catch(() => {});
   },
 
   isMonthly() { return Boolean(this.monthly[this.sheet]); },
@@ -304,7 +301,7 @@ const Records = {
       .filter((r) => (!f.year || this.dateOf(r).startsWith(f.year)) &&
         (!f.department || r.Department === f.department) &&
         (!search || fields.some((x) => matches(r[x.key])) ||
-          columns.some((c) => !c[2] && c[0] !== "S/No" && c[0] !== "No" && matches(c[1](r)))))
+          columns.some((c) => !c[2] && c[0] !== "S/No" && matches(c[1](r)))))
       .sort((a, b) => this.dateOf(b).localeCompare(this.dateOf(a)) || Number(b.ID) - Number(a.ID));
 
     byId("recCount").textContent = `${shown.length} record${shown.length === 1 ? "" : "s"}`;
@@ -319,7 +316,7 @@ const Records = {
     byId("recTable").innerHTML = `<table${this.compact.includes(this.sheet) ? ' class="compact"' : ""}>
       ${this.head(columns)}
       <tbody>${shown.map((r, i) => `<tr>
-        ${columns.map((c) => `<td${c[2] ? ' class="mid"' : /Date/.test(c[0]) ? ' class="nowrap"' : ""}>${this.cell(c[0], c[1](r, i))}</td>`).join("")}
+        ${columns.map((c) => `<td${c[2] ? ' class="mid"' : /Date|^ID$/.test(c[0]) ? ' class="nowrap"' : ""}>${this.cell(c[0], c[1](r, i))}</td>`).join("")}
         <td class="row-actions">${action("view", r.ID, "👁️", "View")}${can.edit ? action("edit", r.ID, "✏️", "Edit") : ""}${can.del ? action("delete", r.ID, "🗑️", "Delete") : ""}</td>
       </tr>`).join("")}</tbody></table>`;
   },
@@ -360,8 +357,7 @@ const Records = {
     if (field.type === "int" || field.type === "number") {
       return `<input type="number" ${attrs} value="${esc(value)}" min="${esc(field.min)}" max="${esc(field.max)}" step="${field.type === "int" ? 1 : "any"}">`;
     }
-    const locked = this.sheet === "Users" && field.key === "Username" && this.editingId ? "readonly" : "";
-    return `<input type="${field.type === "email" ? "email" : "text"}" ${attrs} ${locked} value="${esc(value)}" maxlength="${esc(field.max || 200)}">`;
+    return `<input type="${field.type === "email" ? "email" : "text"}" ${attrs} placeholder="${esc(field.placeholder || "")}" value="${esc(value)}" maxlength="${esc(field.max || 200)}">`;
   },
 
   defaults() {
@@ -370,22 +366,19 @@ const Records = {
       if (f.key === "Status") values.Status = f.options[0];
     });
     if (this.companyWide()) values.Year = new Date().getFullYear();   // the month is left to be chosen
-    if (this.sheet === "Grievance Handling") {   // the next number is filled in, and can be changed
-      const numbers = this.rows.map((r) => Number(r["Ref No"])).filter((n) => Number.isInteger(n));
-      if (numbers.length || !this.rows.length) values["Ref No"] = Math.max(0, ...numbers) + 1;
-    }
     return values;
   },
 
   openForm(row, readOnly) {
     this.editingId = row ? row.ID : null;
-    const isUsers = this.sheet === "Users";
     const values = row || this.defaults();
     const form = byId("modalForm");
 
-    byId("modalTitle").textContent = (readOnly ? "View" : row ? "Edit" : "Add") + " — " + (isUsers ? "User" : this.sheet);
+    byId("modalTitle").textContent = (readOnly ? "View" : row ? "Edit" : "Add") + " — " + this.sheet;
 
-    let html = this.info.fields.map((f) => {
+    let html = this.info.fields.map((field) => {
+      // a new grievance: left blank, the server gives the next ID (the same numbers as the public form)
+      const f = field.key === "Ref No" && !row ? { ...field, required: false, placeholder: "Auto (GR-year-0001…)" } : field;
       const value = values[f.key] === undefined ? "" : values[f.key];
       const title = `<span>${esc(f.label || f.key)}${f.required && !readOnly ? " *" : ""}</span>`;
       // tick boxes: one label each, so they cannot sit inside a single <label>
@@ -404,11 +397,7 @@ const Records = {
       return `<label class="field ${f.type === "textarea" ? "wide" : ""}">${title}${this.input(f, value, readOnly)}</label>`;
     }).join("");
 
-    if (isUsers && !readOnly) {
-      html += `<label class="field"><span>${row ? "New password (blank = keep)" : "Temporary password *"}</span>
-        <input type="password" name="Password" autocomplete="new-password" minlength="8" maxlength="100" ${row ? "" : "required"}></label>`;
-    }
-    if (row && !isUsers) {
+    if (row) {
       html += `<p class="hint wide">Entered ${esc(row["Entered Date & Time"])} by ${esc(row["Entered By"])}${row["Last Edit Date"] ? " · last edit " + esc(row["Last Edit Date"]) : ""}</p>`;
     }
     if (!readOnly && !App.meta.departments.length && this.info.fields.some((f) => f.type === "dept")) {
@@ -472,6 +461,7 @@ const Records = {
 
   closeForm() {
     byId("modalBackdrop").classList.remove("open");
+    byId("modalBackdrop").querySelector(".modal").classList.remove("user-modal");   // the wider window of users.js
     byId("modalForm").innerHTML = "";
   },
 
@@ -492,11 +482,12 @@ const Records = {
     button.disabled = true;
     const sheet = this.sheet;
     try {
+      let result = {};
       if (this.editingId) await Api.call("update", { sheet, id: this.editingId, data });
-      else await Api.call("add", { sheet, data });
+      else result = await Api.call("add", { sheet, data });
       this.changed(sheet);
       this.closeForm();
-      toast("Saved");
+      toast(result.ref ? `Saved — ID ${result.ref}` : "Saved");
       if (App.current === sheet) await this.load();
     } catch (err) {
       error.textContent = err.message;
@@ -505,7 +496,7 @@ const Records = {
   },
 
   async remove(row) {
-    if (!confirm(`Delete this record (ID ${row.ID}) permanently?`)) return;
+    if (!confirm(`Delete this record (ID ${row["Ref No"] || row.ID}) permanently?`)) return;
     try {
       const sheet = this.sheet;
       await Api.call("delete", { sheet, id: row.ID });
